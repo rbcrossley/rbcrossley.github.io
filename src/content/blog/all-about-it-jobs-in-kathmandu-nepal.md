@@ -574,12 +574,6 @@ I write about it in the following posts:
 
 https://berojgarengineer.com/blog/loksewa-computer-engineer-and-it-officer-in-nepal/
 
-https://berojgarengineer.com/blog/roadmap-to-crack-loksewa-computer-engineer-and-it-officer-in-six-months/
-
-
-
-
-
 
 ## Final Thoughts
 
