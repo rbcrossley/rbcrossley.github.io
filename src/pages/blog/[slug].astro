@@ -5,7 +5,6 @@ import AuthorBio from '../../components/AuthorBio.astro';
 import NewsletterSignup from '../newslettersignup.astro';
 import PostCard from '../../components/PostCard.astro';
 import Icon from '../../components/Icon.astro';
-import SupportBanner from '../../components/SupportBanner.astro';
 import { getAuthor } from '../../config/author';
 import { link } from '../../lib/link';
 import theme from '../../../theme.config.js';
@@ -106,9 +105,6 @@ const jsonLd = {
           <img src={link(post.data.image)} alt="" decoding="async" />
         </figure>
       )}
-      <aside class="support-sidebar" aria-label="Support this site">
-        <SupportBanner />
-      </aside>
       <div class="content">
         <Content />
       </div>
@@ -178,34 +174,6 @@ const jsonLd = {
     });
   }
 
-  function initSupportSidebar() {
-    const sidebar = document.querySelector('.support-sidebar');
-    const article = sidebar?.closest('.blog-article');
-    const intro = article?.querySelector('.hero-banner') || article?.querySelector('.head');
-    if (!sidebar || !article || !intro) {
-      sidebar?.classList.add('is-visible');
-      return;
-    }
-
-    const updateVisibility = () => {
-      if (window.innerWidth <= 1175) {
-        sidebar.classList.add('is-visible');
-        return;
-      }
-
-      const hasPassedIntro = intro.getBoundingClientRect().bottom <= 0;
-      const articleStillVisible = article.getBoundingClientRect().bottom
-        > sidebar.getBoundingClientRect().bottom;
-      sidebar.classList.toggle('is-visible', hasPassedIntro && articleStillVisible);
-    };
-
-    window.addEventListener('scroll', updateVisibility, { passive: true });
-    window.addEventListener('resize', updateVisibility);
-    updateVisibility();
-  }
-
-  initSupportSidebar();
-
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initCodeCopyButtons);
   } else {
@@ -216,40 +184,14 @@ const jsonLd = {
 <style>
   .blog-layout {
     display: grid;
-    grid-template-columns: minmax(0, 768px) 320px;
+    grid-template-columns: minmax(0, 768px);
     justify-content: center;
     align-items: start;
-    gap: 40px;
     max-width: 1280px;
     margin: 0 auto;
     padding: 0 24px;
   }
   .blog-article { min-width: 0; padding: 48px 24px 64px; }
-  .support-sidebar {
-    position: fixed;
-    top: 50%;
-    right: max(24px, calc((100vw - 1128px) / 2));
-    z-index: 20;
-    width: 320px;
-    max-height: calc(100dvh - 32px);
-    overflow-y: auto;
-    transform: translateY(-50%);
-  }
-  @media (min-width: 1176px) {
-    :global(html.js) .support-sidebar:not(.is-visible) {
-      visibility: hidden;
-      opacity: 0;
-    }
-    .support-sidebar { transition: opacity 180ms ease; }
-    :global(html:not(.js)) .support-sidebar {
-      position: static;
-      width: auto;
-      max-height: none;
-      overflow: visible;
-      transform: none;
-      margin-bottom: 32px;
-    }
-  }
   .head { margin-bottom: 32px; }
   .back {
     display: inline-flex;
@@ -350,14 +292,6 @@ const jsonLd = {
 
   @media (max-width: 1175px) {
     .blog-layout { grid-template-columns: minmax(0, 768px); }
-    .support-sidebar {
-      position: static;
-      margin-bottom: 32px;
-      width: auto;
-      max-height: none;
-      overflow: visible;
-      transform: none;
-    }
     .hero-banner { margin: 0 0 32px; border-radius: 16px; }
   }
   @media (max-width: 720px) {
