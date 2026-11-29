@@ -6,6 +6,7 @@ author: BerojgarEngineer
 image: /images/blog/homelab.png
 tags: ["homelab", "self-hosting", "home server", "Linux", "Kubernetes", "home networking", "DevOps learning", "Proxmox", "virtualization", "refurbished hardware", "homelab on a budget", "hands-on practice"]
 categories: ["linux", "devops"]
+updated: 2026-11-29
 ---
 
 # whoami

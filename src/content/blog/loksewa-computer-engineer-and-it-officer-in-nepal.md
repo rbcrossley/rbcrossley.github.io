@@ -6,6 +6,7 @@ author: cst
 image: /images/blog/roadmap1.png
 tags: ["Loksewa computer engineer and it officer", "loksewa Computer Engineer", "loksewa IT Officer", "Lok Sewa Aayog computer engineer and it officer", "Public Service Commission computer engineer Nepal", "Loksewa computer engineer syllabus", "loksewa computer engineering exam preparation", "loksewa computer engineering eligibility criteria", "government IT jobs in Nepal", "loksewa computer engineering exam strategy", "loksewa computer engineering study resources", "career options as a computer engineering graduate from Tribhuvan University"]
 categories: ["loksewa"]
+updated: 2026-11-29
 ---
 Government IT and Computer Engineering jobs in Nepal have become increasingly competitive due to job security, structured career progression, fixed working hours, and stable salary benefits.
 This guide covers:

@@ -6,6 +6,7 @@ author: BerojgarEngineer
 image: /images/blog/learning.jpeg
 tags: ["Computer Engineering", "IOE", "Tribhuvan University", "study tips", "engineering education in Nepal", "engineering exams", "semester exams", "difficult subjects", "engineering students", "exam preparation", "practical skills", "academic advice"]
 categories: ["it-education"]
+updated: 2026-11-29
 ---
 Namaskar, everyone reading this article.
 
