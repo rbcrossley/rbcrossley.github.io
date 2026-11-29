@@ -208,9 +208,11 @@ Write whatever you want here in **Markdown**.
 | `title` | ✅ | Post title |
 | `description` | ⛔ | Excerpt on blog index |
 | `date` | ✅ | YYYY-MM-DD — used for sorting |
+| `updated` | ⛔ | Optional manual last-updated date; otherwise the latest Git commit date for this post is used when building |
 | `author` | ⛔ | Defaults to `cst` if omitted |
 
 The post URL is `/blog/my-first-post`.
+For automatic last-updated dates, build from a full Git checkout. If your deployment uses `actions/checkout`, set `fetch-depth: 0`; if commit history for a post is unavailable, the published date is used instead.
 
 ---
 

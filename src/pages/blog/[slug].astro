@@ -11,6 +11,7 @@ import { link } from '../../lib/link';
 import theme from '../../../theme.config.js';
 import { isPublished } from '../../config/hidden-posts';
 import { getRelatedPosts } from '../../lib/related';
+import { getLastCommitDate } from '../../lib/git-date';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -21,6 +22,12 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await post.render();
+const lastUpdated = post.data.updated ?? getLastCommitDate(post.id) ?? new Date(post.data.date);
+const lastUpdatedText = lastUpdated.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
 
 // ---------------------------------------------------------------------------
 // Related Posts: the 3 published posts whose actual content is most similar
@@ -53,7 +60,7 @@ const jsonLd = {
   headline: post.data.title,
   description: post.data.description,
   datePublished: new Date(post.data.date).toISOString(),
-  dateModified: new Date(post.data.date).toISOString(),
+  dateModified: lastUpdated.toISOString(),
   inLanguage: 'en',
   mainEntityOfPage: { '@type': 'WebPage', '@id': pageURL },
   url: pageURL,
@@ -92,6 +99,7 @@ const jsonLd = {
         <div class="meta">
           <a class="byline" href={link('/about')}>{author.shortName}</a>
           <time datetime={new Date(post.data.date).toISOString()}>{new Date(post.data.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</time>
+          <span>Last updated: <time datetime={lastUpdated.toISOString()}>{lastUpdatedText}</time></span>
         </div>
       </header>
       {post.data.image && (

@@ -47,6 +47,7 @@ const blog = defineCollection({
     title: z.string(),
     description: z.string().optional(),
     date: z.coerce.date(),
+    updated: z.coerce.date().optional(),
     image: z.string().optional(),
     author: z.string().default('raju'),
     // Machine-readable topic tags. These never render on the page - they feed
