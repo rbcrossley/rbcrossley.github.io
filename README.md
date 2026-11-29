@@ -190,6 +190,7 @@ Blog posts live in `src/content/blog/`.
 title: My First Blog Post
 description: A short summary that appears on the blog index card.
 date: 2026-05-12
+updated: 2026-05-12
 author: rb
 ---
 
@@ -208,11 +209,10 @@ Write whatever you want here in **Markdown**.
 | `title` | ✅ | Post title |
 | `description` | ⛔ | Excerpt on blog index |
 | `date` | ✅ | YYYY-MM-DD — used for sorting |
-| `updated` | ⛔ | Optional manual last-updated date; otherwise the latest Git commit date for this post is used when building |
+| `updated` | ⛔ | YYYY-MM-DD — manually maintained last-updated date |
 | `author` | ⛔ | Defaults to `cst` if omitted |
 
-The post URL is `/blog/my-first-post`.
-For automatic last-updated dates, build from a full Git checkout. If your deployment uses `actions/checkout`, set `fetch-depth: 0`; if commit history for a post is unavailable, the published date is used instead.
+The post URL is `/blog/my-first-post`. Update the `updated` date in the frontmatter whenever you revise the article.
 
 ---
 
